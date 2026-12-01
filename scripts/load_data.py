@@ -8,13 +8,11 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MOROCO_PATH = PROJECT_ROOT / "data/raw/MOROCO/MOROCO/preprocessed"
 LAROSEDA_PATH = PROJECT_ROOT / "data/raw/LaRoSeDa/data_splitted"
 
-# repo-urile oficiale ale autorilor, de unde descarcam datele daca nu exista local
 MOROCO_URL = "https://raw.githubusercontent.com/butnaruandrei/MOROCO/master/MOROCO/preprocessed"
 LAROSEDA_URL = "https://raw.githubusercontent.com/ancatache/LaRoSeDa/main/data_splitted"
 
 
 def download_if_missing(path, url):
-    # descarca fisierul doar prima data; dupa aceea il citim de pe disc
     path = Path(path)
     if not path.exists():
         print(f"descarc {url}")
