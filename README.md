@@ -1,0 +1,88 @@
+# Reducerea dimensionalității embeddings-urilor pe date în română
+
+Studiem cât se pot reduce embeddings-urile de text fără să scadă mult performanța, pe date în limba română. Punctul de plecare este articolul lui Takeshita et al. (2025), [*Randomly Removing 50% of Dimensions in Text Embeddings has Minimal Impact on Retrieval and Classification Tasks*](https://aclanthology.org/2025.emnlp-main.1410/).
+
+**Echipa:** Aris și Darius.
+
+## Drive
+
+**Link Google Drive:** _(de adăugat)_
+
+## Date
+
+| Set | Conținut | Sarcină | Mărime (train / validation / test) | Sursă |
+|---|---|---|---|---|
+| MOROCO | texte în dialect moldovenesc și românesc | dialect (2 clase), topic (6 clase) | 21.719 / 5.921 / 5.924 | [GitHub](https://github.com/butnaruandrei/MOROCO) |
+| LaRoSeDa | recenzii de produse | sentiment (pozitiv / negativ) | 12.000 / – / 3.000 | [GitHub](https://github.com/ancatache/LaRoSeDa) |
+
+Datele se descarcă automat în `data/raw/` la prima încărcare:
+
+```python
+from scripts.load_data import load_moroco, load_laroseda
+
+moroco = load_moroco()
+laroseda = load_laroseda()
+```
+
+De reținut pentru LaRoSeDa:
+- titlurile trădează adesea eticheta, deci folosim `content` sau raportăm ambele variante;
+- conținutul este cu litere mici și aproape fără diacritice;
+- licența din repository-ul autorilor permite doar utilizarea necomercială (CC BY-NC-SA 4.0).
+
+## Modele
+
+| Model | Identificator | Dimensiuni | Responsabil |
+|---|---|---|---|
+| Word2Vec Romanian | `cc.ro.300.vec` (fastText) sau CoNLL17 Word2Vec, de ales | 300 pentru `cc.ro.300` | Aris |
+| Paraphrase-Multilingual-MiniLM | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | 384 | Aris |
+| Romanian BERT | `dumitrescustefan/bert-base-romanian-cased-v1` | 768 | Darius |
+| Multilingual-E5-Large | `intfloat/multilingual-e5-large` | 1024 | Darius |
+
+## Metode de evaluare
+
+**1. Evaluare downstream la trunchiere (Darius)**
+- Eliminăm 10%, 20%, …, 90% din dimensiuni: ultimele (*Last-K%*) sau aleatorii (*Random-K%*, media pe 10 rulări).
+- Clasificare: Accuracy și Macro-F1 cu Logistic Regression.
+- Retrieval / similaritate: nDCG@10 și Spearman.
+- Comparăm eliminarea aleatorie a 50% cu reducerea prin PCA la 50%.
+
+**2. Dimension Attribution Analysis (Aris)**
+- Eliminăm câte o dimensiune și măsurăm cum se schimbă performanța.
+- *Degrading dimensions* sunt cele fără de care performanța crește.
+- Comparăm eliminarea acestora cu eliminarea aleatorie și cu eliminarea dimensiunilor utile.
+
+## Structura proiectului
+
+| Fișier | Conținut |
+|---|---|
+| [DIRECTION.md](DIRECTION.md) | împărțirea task-urilor |
+| [related_work.md](related_work.md) | linkuri către articole |
+| [scripts/load_data.py](scripts/load_data.py) | încărcarea datelor |
+| [notebooks/eda_moroco.ipynb](notebooks/eda_moroco.ipynb) | analiza exploratorie MOROCO |
+| [notebooks/eda_loroseda.ipynb](notebooks/eda_loroseda.ipynb) | prezentarea și analiza LaRoSeDa |
+
+## Instalare (Windows)
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install pandas numpy matplotlib ipykernel
+```
+
+În VS Code: **Select Kernel → Python Environments → .venv**.
+
+## Mod de lucru
+
+- Embeddings-urile se generează în Google Colab (GPU) și se pun în Drive.
+- Local, se salvează în `data/processed/`, care nu intră în git.
+- Evaluările rulează local.
+- Toate modelele folosesc același format de salvare. Propunere: `<model>_<set>_<split>.npy`, cu rândurile în ordinea din `load_data.py`.
+
+## Stadiu
+
+- [x] Analiza exploratorie MOROCO
+- [x] Analiza exploratorie LaRoSeDa
+- [ ] Related work
+- [ ] Generarea embeddings-urilor
+- [ ] Evaluarea 1: trunchiere și PCA
+- [ ] Evaluarea 2: atribuirea dimensiunilor
+- [ ] Raport final
