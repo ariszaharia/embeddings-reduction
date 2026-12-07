@@ -58,8 +58,11 @@ De reținut pentru LaRoSeDa:
 | [DIRECTION.md](DIRECTION.md) | împărțirea task-urilor |
 | [related_work.md](related_work.md) | linkuri către articole |
 | [scripts/load_data.py](scripts/load_data.py) | încărcarea datelor |
-| [notebooks/eda_moroco.ipynb](notebooks/eda_moroco.ipynb) | analiza exploratorie MOROCO |
-| [notebooks/eda_loroseda.ipynb](notebooks/eda_loroseda.ipynb) | prezentarea și analiza LaRoSeDa |
+| [notebooks/eda/eda_moroco.ipynb](notebooks/eda/eda_moroco.ipynb) | analiza exploratorie MOROCO |
+| [notebooks/eda/eda_loroseda.ipynb](notebooks/eda/eda_loroseda.ipynb) | prezentarea și analiza LaRoSeDa |
+| [notebooks/embeddings_word2vec.ipynb](notebooks/embeddings_word2vec.ipynb) | embeddings Word2Vec (Aris, local) |
+| [notebooks/embeddings_robert_e5_colab.ipynb](notebooks/embeddings_robert_e5_colab.ipynb) | embeddings Romanian BERT + E5 (Darius, Google Colab) |
+| [notebooks/eval_trunchiere.ipynb](notebooks/eval_trunchiere.ipynb) | metoda 1: stergerea dimensiunilor si PCA |
 
 ## Instalare (Windows)
 
@@ -75,7 +78,11 @@ py -3.11 -m venv .venv
 - Embeddings-urile se generează în Google Colab (GPU) și se pun în Drive.
 - Local, se salvează în `data/processed/`, care nu intră în git.
 - Evaluările rulează local.
-- Toate modelele folosesc același format de salvare. Propunere: `<model>_<set>_<split>.npy`, cu rândurile în ordinea din `load_data.py`.
+- Toate modelele folosesc același format, în `data/processed/embeddings/`:
+  - `<model>_<set>.npy` (de ex. `e5_moroco.npy`): toate textele setului, în ordinea din `load_data.py`;
+  - `<set>_meta.csv`: etichetele, `split` și `seen_in_train`.
+- Aceleași texte pentru toate modelele: MOROCO = textul știrii; LaRoSeDa = **doar `content`**, fără titlu (titlul trădează eticheta).
+- Evaluare comună: test fără textele care apar și în train (`seen_in_train`), `StandardScaler` + Logistic Regression.
 
 ## Stadiu
 
