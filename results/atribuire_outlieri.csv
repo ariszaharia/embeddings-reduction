@@ -1,0 +1,3 @@
+model,dimensiuni,outlieri,care
+word2vec,100,0,[]
+minilm,384,0,[]

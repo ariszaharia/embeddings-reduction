@@ -60,9 +60,12 @@ De reținut pentru LaRoSeDa:
 | [scripts/load_data.py](scripts/load_data.py) | încărcarea datelor |
 | [notebooks/eda/eda_moroco.ipynb](notebooks/eda/eda_moroco.ipynb) | analiza exploratorie MOROCO |
 | [notebooks/eda/eda_loroseda.ipynb](notebooks/eda/eda_loroseda.ipynb) | prezentarea și analiza LaRoSeDa |
-| [notebooks/embeddings_word2vec.ipynb](notebooks/embeddings_word2vec.ipynb) | embeddings Word2Vec (Aris, local) |
-| [notebooks/embeddings_robert_e5_colab.ipynb](notebooks/embeddings_robert_e5_colab.ipynb) | embeddings Romanian BERT + E5 (Darius, Google Colab) |
-| [notebooks/eval_trunchiere.ipynb](notebooks/eval_trunchiere.ipynb) | metoda 1: stergerea dimensiunilor si PCA |
+| [notebooks/embeddings/embeddings_word2vec.ipynb](notebooks/embeddings/embeddings_word2vec.ipynb) | embeddings Word2Vec (Aris, local) |
+| [notebooks/embeddings/embeddings_minilm.ipynb](notebooks/embeddings/embeddings_minilm.ipynb) | embeddings MiniLM (Aris, Google Colab sau local) |
+| [notebooks/embeddings/embeddings_robert_e5_colab.ipynb](notebooks/embeddings/embeddings_robert_e5_colab.ipynb) | embeddings Romanian BERT + E5 (Darius, Google Colab) |
+| [notebooks/eval/eval_trunchiere.ipynb](notebooks/eval/eval_trunchiere.ipynb) | metoda 1: stergerea dimensiunilor si PCA |
+| [notebooks/eval/eval_atribuire.ipynb](notebooks/eval/eval_atribuire.ipynb) | metoda 2: dimension attribution analysis (protocolul din articol) |
+| `results/` | tabelele și graficele evaluărilor |
 
 ## Instalare (Windows)
 
@@ -83,6 +86,7 @@ py -3.11 -m venv .venv
   - `<set>_meta.csv`: etichetele, `split` și `seen_in_train`.
 - Aceleași texte pentru toate modelele: MOROCO = textul știrii; LaRoSeDa = **doar `content`**, fără titlu (titlul trădează eticheta).
 - Evaluare comună: test fără textele care apar și în train (`seen_in_train`), `StandardScaler` + Logistic Regression.
+- **Propunere (de discutat):** protocolul MTEB, ca în articol: 8 exemple pe etichetă din train, `LogisticRegression(max_iter=100)` fără `StandardScaler`, acuratețe pe test, media pe 10 repetări (seed 42), performanță relativă. `eval_atribuire.ipynb` îl folosește deja.
 
 ## Stadiu
 

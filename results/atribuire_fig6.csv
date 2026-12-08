@@ -1,0 +1,3 @@
+model,dimensiuni,% degrading moroco/topic,% degrading moroco/dialect,% degrading laroseda/label,% pe 0 sarcini,% pe 1 sarcini,% pe 2 sarcini,% pe 3 sarcini,"% pe toate, la intamplare"
+word2vec,100,36.0,58.0,54.0,13.0,35.0,43.0,9.0,11.3
+minilm,384,40.6,33.3,60.2,14.8,42.2,37.0,6.0,8.1

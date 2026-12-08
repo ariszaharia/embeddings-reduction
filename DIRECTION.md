@@ -52,5 +52,5 @@ Linkuri: `related_work.md`.
 
 ## Comun
 
-- EDA pe date: `notebooks/eda_moroco.ipynb` (facut).
+- EDA pe date: `notebooks/eda/eda_moroco.ipynb` (facut).
 - Embedding-urile fiecarui model se salveaza in acelasi format, ca ambele metode de evaluare sa poata rula pe toate cele 4 modele.
