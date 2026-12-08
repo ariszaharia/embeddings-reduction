@@ -1,6 +1,5 @@
-# date brute (se descarca de la sursa)
-data/raw/
-data/processed/
+# datele (se descarca automat de la sursa) si embedding-urile (prea mari pentru git)
+data/
 
 __pycache__/
 *.pyc

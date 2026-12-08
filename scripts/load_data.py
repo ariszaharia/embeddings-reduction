@@ -5,8 +5,8 @@ from pathlib import Path
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-MOROCO_PATH = PROJECT_ROOT / "data/raw/MOROCO/MOROCO/preprocessed"
-LAROSEDA_PATH = PROJECT_ROOT / "data/raw/LaRoSeDa/data_splitted"
+MOROCO_PATH = PROJECT_ROOT / "data/moroco"
+LAROSEDA_PATH = PROJECT_ROOT / "data/laroseda"
 
 MOROCO_URL = "https://raw.githubusercontent.com/butnaruandrei/MOROCO/master/MOROCO/preprocessed"
 LAROSEDA_URL = "https://raw.githubusercontent.com/ancatache/LaRoSeDa/main/data_splitted"
@@ -45,7 +45,7 @@ def load_laroseda(path=LAROSEDA_PATH):
     splits = []
 
     for split in ["train", "test"]:
-        file = download_if_missing(f"{path}/laroseda_{split}.json", f"{LAROSEDA_URL}/laroseda_{split}.json")
+        file = download_if_missing(f"{path}/{split}.json", f"{LAROSEDA_URL}/laroseda_{split}.json")
         with open(file, encoding="utf-8") as f:
             df = pd.DataFrame(json.load(f)["reviews"])
 

@@ -15,7 +15,7 @@ Studiem cât se pot reduce embeddings-urile de text fără să scadă mult perfo
 | MOROCO | texte în dialect moldovenesc și românesc | dialect (2 clase), topic (6 clase) | 21.719 / 5.921 / 5.924 | [GitHub](https://github.com/butnaruandrei/MOROCO) |
 | LaRoSeDa | recenzii de produse | sentiment (pozitiv / negativ) | 12.000 / – / 3.000 | [GitHub](https://github.com/ancatache/LaRoSeDa) |
 
-Datele se descarcă automat în `data/raw/` la prima încărcare:
+Datele se descarcă automat în `data/moroco/` și `data/laroseda/` la prima încărcare:
 
 ```python
 from scripts.load_data import load_moroco, load_laroseda
@@ -62,7 +62,8 @@ De reținut pentru LaRoSeDa:
 | [notebooks/eda/eda_loroseda.ipynb](notebooks/eda/eda_loroseda.ipynb) | prezentarea și analiza LaRoSeDa |
 | [notebooks/embeddings/embeddings_word2vec.ipynb](notebooks/embeddings/embeddings_word2vec.ipynb) | embeddings Word2Vec (Aris, local) |
 | [notebooks/embeddings/embeddings_minilm.ipynb](notebooks/embeddings/embeddings_minilm.ipynb) | embeddings MiniLM (Aris, Google Colab sau local) |
-| [notebooks/embeddings/embeddings_robert_e5_colab.ipynb](notebooks/embeddings/embeddings_robert_e5_colab.ipynb) | embeddings Romanian BERT + E5 (Darius, Google Colab) |
+| [notebooks/embeddings/embeddings_robert_colab.ipynb](notebooks/embeddings/embeddings_robert_colab.ipynb) | embeddings Romanian BERT (Darius, Google Colab) |
+| [notebooks/embeddings/embeddings_e5_colab.ipynb](notebooks/embeddings/embeddings_e5_colab.ipynb) | embeddings Multilingual-E5-Large (Darius, Google Colab) |
 | [notebooks/eval/eval_trunchiere.ipynb](notebooks/eval/eval_trunchiere.ipynb) | metoda 1: stergerea dimensiunilor si PCA |
 | [notebooks/eval/eval_atribuire.ipynb](notebooks/eval/eval_atribuire.ipynb) | metoda 2: dimension attribution analysis (protocolul din articol) |
 | `results/` | tabelele și graficele evaluărilor |
@@ -79,14 +80,13 @@ py -3.11 -m venv .venv
 ## Mod de lucru
 
 - Embeddings-urile se generează în Google Colab (GPU) și se pun în Drive.
-- Local, se salvează în `data/processed/`, care nu intră în git.
+- Local, se pun în `data/embeddings/`. Tot folderul `data/` nu intră în git.
 - Evaluările rulează local.
-- Toate modelele folosesc același format, în `data/processed/embeddings/`:
+- Toate modelele folosesc același format, în `data/embeddings/`:
   - `<model>_<set>.npy` (de ex. `e5_moroco.npy`): toate textele setului, în ordinea din `load_data.py`;
   - `<set>_meta.csv`: etichetele, `split` și `seen_in_train`.
 - Aceleași texte pentru toate modelele: MOROCO = textul știrii; LaRoSeDa = **doar `content`**, fără titlu (titlul trădează eticheta).
-- Evaluare comună: test fără textele care apar și în train (`seen_in_train`), `StandardScaler` + Logistic Regression.
-- **Propunere (de discutat):** protocolul MTEB, ca în articol: 8 exemple pe etichetă din train, `LogisticRegression(max_iter=100)` fără `StandardScaler`, acuratețe pe test, media pe 10 repetări (seed 42), performanță relativă. `eval_atribuire.ipynb` îl folosește deja.
+- Evaluare comună, în ambele metode: **protocolul MTEB, ca în articol**: 8 exemple pe etichetă din train (aceleași pentru toate modelele, seed 42), `LogisticRegression(max_iter=100)` fără `StandardScaler`, acuratețe pe test fără textele care apar și în train (`seen_in_train`), media pe 10 repetări, performanță relativă (% din scorul cu toate dimensiunile).
 
 ## Stadiu
 
