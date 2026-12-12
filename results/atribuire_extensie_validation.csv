@@ -1,3 +1,5 @@
 model,degrading pe validation,degrading pe test,comune,Jaccard,test: relativ fara degrading (val) (%),test: relativ fara acelasi nr. aleatorii (%)
 word2vec,46,30,28,0.583,104.19,97.89
 minilm,30,107,23,0.202,101.03,99.92
+robert,229,315,163,0.428,108.01,98.19
+e5,553,667,433,0.55,104.51,98.53

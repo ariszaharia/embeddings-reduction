@@ -1,3 +1,5 @@
-model,dimensiuni,outlieri,care
-word2vec,100,0,[]
-minilm,384,0,[]
+model,dimensiuni,outlieri,care,relativ fara outlieri (%),relativ fara non-outlieri (%),outlieri degrading
+word2vec,100,0,[],,,
+minilm,384,0,[],,,
+robert,768,7,"[3, 21, 270, 276, 473, 475, 673]",101.83,99.93 ± 0.04,4.0
+e5,1024,4,"[292, 297, 386, 780]",100.04,100.01 ± 0.03,2.0

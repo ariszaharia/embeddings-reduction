@@ -1,3 +1,5 @@
 model,dimensiuni,degrading,% degrading,acuratete toate (medie),relativ fara degrading (%),relativ fara acelasi nr. aleatorii (%)
 word2vec,100,37,37.0,65.98,103.15,98.11
 minilm,384,149,38.8,69.8,102.16,99.14
+robert,768,223,29.0,67.14,105.93,99.43
+e5,1024,653,63.8,74.04,104.51,98.12
