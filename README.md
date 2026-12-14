@@ -62,8 +62,8 @@ De reținut pentru LaRoSeDa:
 | [notebooks/eda/eda_loroseda.ipynb](notebooks/eda/eda_loroseda.ipynb) | prezentarea și analiza LaRoSeDa |
 | [notebooks/embeddings/embeddings_word2vec.ipynb](notebooks/embeddings/embeddings_word2vec.ipynb) | embeddings Word2Vec (Aris, local) |
 | [notebooks/embeddings/embeddings_minilm.ipynb](notebooks/embeddings/embeddings_minilm.ipynb) | embeddings MiniLM (Aris, Google Colab sau local) |
-| [notebooks/embeddings/embeddings_robert_colab.ipynb](notebooks/embeddings/embeddings_robert_colab.ipynb) | embeddings Romanian BERT (Darius, Google Colab) |
-| [notebooks/embeddings/embeddings_e5_colab.ipynb](notebooks/embeddings/embeddings_e5_colab.ipynb) | embeddings Multilingual-E5-Large (Darius, Google Colab) |
+| [notebooks/embeddings/embeddings_robert.ipynb](notebooks/embeddings/embeddings_robert.ipynb) | embeddings Romanian BERT (Darius, Google Colab) |
+| [notebooks/embeddings/embeddings_e5.ipynb](notebooks/embeddings/embeddings_e5.ipynb) | embeddings Multilingual-E5-Large (Darius, Google Colab) |
 | [notebooks/eval/eval_trunchiere.ipynb](notebooks/eval/eval_trunchiere.ipynb) | metoda 1: stergerea dimensiunilor si PCA |
 | [notebooks/eval/eval_atribuire.ipynb](notebooks/eval/eval_atribuire.ipynb) | metoda 2: dimension attribution analysis (protocolul din articol) |
 | `results/` | tabelele și graficele evaluărilor |
