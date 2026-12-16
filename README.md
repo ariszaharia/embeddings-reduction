@@ -6,7 +6,7 @@ Studiem cât se pot reduce embeddings-urile de text fără să scadă mult perfo
 
 ## Drive
 
-**Link Google Drive:** _(de adăugat)_
+**Link Google Drive:** [embeddings-urile generate](https://drive.google.com/drive/folders/1rNqY00Xtl5gkb_wsgcDFB4gfmPOzF-XN?usp=drive_link)
 
 ## Date
 
@@ -25,7 +25,7 @@ laroseda = load_laroseda()
 ```
 
 De reținut pentru LaRoSeDa:
-- titlurile trădează adesea eticheta, deci folosim `content` sau raportăm ambele variante;
+- titlurile trădează adesea eticheta, deci folosim doar `content`;
 - conținutul este cu litere mici și aproape fără diacritice;
 - licența din repository-ul autorilor permite doar utilizarea necomercială (CC BY-NC-SA 4.0).
 
@@ -33,7 +33,7 @@ De reținut pentru LaRoSeDa:
 
 | Model | Identificator | Dimensiuni | Responsabil |
 |---|---|---|---|
-| Word2Vec Romanian | `cc.ro.300.vec` (fastText) sau CoNLL17 Word2Vec, de ales | 300 pentru `cc.ro.300` | Aris |
+| Word2Vec Romanian | `Word2vec/nlpl_64` (skip-gram, Romanian CoNLL17) | 100 | Aris |
 | Paraphrase-Multilingual-MiniLM | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | 384 | Aris |
 | Romanian BERT | `dumitrescustefan/bert-base-romanian-cased-v1` | 768 | Darius |
 | Multilingual-E5-Large | `intfloat/multilingual-e5-large` | 1024 | Darius |
@@ -43,7 +43,7 @@ De reținut pentru LaRoSeDa:
 **1. Evaluare downstream la trunchiere (Darius)**
 - Eliminăm 10%, 20%, …, 90% din dimensiuni: ultimele (*Last-K%*) sau aleatorii (*Random-K%*, media pe 10 rulări).
 - Clasificare: Accuracy și Macro-F1 cu Logistic Regression.
-- Retrieval / similaritate: nDCG@10 și Spearman.
+- Retrieval / similaritate: nu am făcut, pentru că nu avem un set de retrieval în română.
 - Comparăm eliminarea aleatorie a 50% cu reducerea prin PCA la 50%.
 
 **2. Dimension Attribution Analysis (Aris)**
@@ -57,9 +57,10 @@ De reținut pentru LaRoSeDa:
 |---|---|
 | [DIRECTION.md](DIRECTION.md) | împărțirea task-urilor |
 | [related_work.md](related_work.md) | linkuri către articole |
+| [rezumate/](rezumate/) | rezumatele articolelor, câte unul pe articol |
 | [scripts/load_data.py](scripts/load_data.py) | încărcarea datelor |
 | [notebooks/eda/eda_moroco.ipynb](notebooks/eda/eda_moroco.ipynb) | analiza exploratorie MOROCO |
-| [notebooks/eda/eda_loroseda.ipynb](notebooks/eda/eda_loroseda.ipynb) | prezentarea și analiza LaRoSeDa |
+| [notebooks/eda/eda_laroseda.ipynb](notebooks/eda/eda_laroseda.ipynb) | prezentarea și analiza LaRoSeDa |
 | [notebooks/embeddings/embeddings_word2vec.ipynb](notebooks/embeddings/embeddings_word2vec.ipynb) | embeddings Word2Vec (Aris, local) |
 | [notebooks/embeddings/embeddings_minilm.ipynb](notebooks/embeddings/embeddings_minilm.ipynb) | embeddings MiniLM (Aris, Google Colab sau local) |
 | [notebooks/embeddings/embeddings_robert.ipynb](notebooks/embeddings/embeddings_robert.ipynb) | embeddings Romanian BERT (Darius, Google Colab) |
@@ -72,7 +73,7 @@ De reținut pentru LaRoSeDa:
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install pandas numpy matplotlib ipykernel
+.\.venv\Scripts\python.exe -m pip install pandas numpy matplotlib ipykernel scikit-learn joblib threadpoolctl sentence-transformers torch gensim huggingface_hub
 ```
 
 În VS Code: **Select Kernel → Python Environments → .venv**.
@@ -92,8 +93,8 @@ py -3.11 -m venv .venv
 
 - [x] Analiza exploratorie MOROCO
 - [x] Analiza exploratorie LaRoSeDa
-- [ ] Related work
-- [ ] Generarea embeddings-urilor
-- [ ] Evaluarea 1: trunchiere și PCA
-- [ ] Evaluarea 2: atribuirea dimensiunilor
+- [x] Related work
+- [x] Generarea embeddings-urilor
+- [x] Evaluarea 1: trunchiere și PCA
+- [x] Evaluarea 2: atribuirea dimensiunilor
 - [ ] Raport final

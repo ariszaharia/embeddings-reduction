@@ -39,29 +39,4 @@ Ei arată că măsurile vechi nu respectă aceste proprietăți și propun **Iso
 
 **De ce contează pentru paperul de bază.** Dacă un model folosește uniform doar o mică parte din dimensiuni, ne-am aștepta ca restul să poată fi scos fără pierderi. Takeshita et al. testează exact această explicație cu IsoScore (§3.1) și nu găsesc o corelație puternică cu robustețea la trunchiere: Pearson −0,47.
 
-**Ce am făcut noi** în `eval_spatiu.ipynb`:
-- am implementat IsoScore după algoritmul din paper și l-am verificat:
-
-  | Date de test | IsoScore obținut | Valoare așteptată |
-  |---|---|---|
-  | Date izotrope | 0,997 | ≈ 1 |
-  | O singură direcție | 0,000 | ≈ 0 |
-  | Jumătate din dimensiuni | 0,489 | ≈ 0,5 |
-
-- l-am calculat pe 10K texte de train, pentru fiecare model și set de date;
-- l-am comparat cu performanța relativă la trunchierea last-50% din rezultatele lui Darius.
-
-| Model | IsoScore | Performanță relativă la last-50% |
-|---|---|---|
-| Word2Vec | 0,169 | 96,0% |
-| MiniLM | 0,104 | 98,7% |
-| E5 | 0,085 | 99,2% |
-| RoBERT | **0,029** | 99,0% |
-
-**Concluzii:**
-- **Toate modelele au IsoScore mic,** deci folosesc uniform doar 3–17% din dimensiuni, în acord cu Rudman et al.
-- **Corelația cu robustețea:** pe toate cele 4 modele, Pearson este −0,45, foarte apropiat de valoarea din paper (−0,47). Fără Word2Vec, corelația scade la −0,20. Concluzia paperului se confirmă: izotropia nu explică de ce trunchierea merge.
-- **RoBERT este cel mai anizotrop model:**
-  - IsoScore 0,029;
-  - similaritatea cosinus medie dintre două texte oarecare este 0,82.
-- **Explicația unei anomalii.** Cu doar 8 exemple pe clasă (protocolul MTEB), RoBERT ia doar 57,3% la MOROCO topic, deși cu tot setul de train este cel mai bun model (85,4%). Dacă dimensiunile sunt standardizate, urcă la 67,7%. Anizotropia face ca regresia logistică fără scalare să aibă nevoie de multe exemple.
+**În proiectul nostru** nu am calculat IsoScore. Robustețea la trunchiere o măsurăm direct, în `eval_trunchiere.ipynb`, iar rolul fiecărei dimensiuni prin analiza de atribuire, în `eval_atribuire.ipynb` (vezi [Takeshita et al.](takeshita2025.md)).

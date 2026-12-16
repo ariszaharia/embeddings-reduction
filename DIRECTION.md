@@ -5,7 +5,7 @@ Date: **MOROCO** (dialect + topic) si **LaRoSeDa** (sentiment), incarcate cu `sc
 ## Aris
 
 **Modele**
-1. **Word2Vec Romanian** (`cc.ro.300.vec` / CoNLL17 Romanian Word2Vec)
+1. **Word2Vec Romanian** (`Word2vec/nlpl_64`, skip-gram pe Romanian CoNLL17)
 3. **Paraphrase-Multilingual-MiniLM** (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`)
 
 **Metoda de evaluare 2: Dimension Attribution Analysis** (*degrading* vs *improving* dimensions)
@@ -23,12 +23,12 @@ Date: **MOROCO** (dialect + topic) si **LaRoSeDa** (sentiment), incarcate cu `sc
 - Eliminam 10%, 20%, ..., 90% din dimensiuni: ultimele dimensiuni (*Last-K%*) si dimensiuni aleatorii (*Random-K%*, media pe 10 rulari).
 - Masuram performanta:
   - clasificare: Accuracy / Macro-F1 cu Logistic Regression;
-  - retrieval / similaritate: nDCG@10 / Spearman.
+  - retrieval / similaritate: nu am facut, pentru ca nu avem un set de retrieval in romana.
 - Comparam taierea aleatorie la 50% cu reducerea prin PCA la 50%.
 
 ## Related Work (minim 5 articole + ce s-a facut pana acum)
 
-Linkuri: `related_work.md`.
+Linkuri: `related_work.md`. Rezumate: `rezumate/`.
 
 | Articol | Tema | Cine |
 |---|---|---|
@@ -52,5 +52,5 @@ Linkuri: `related_work.md`.
 
 ## Comun
 
-- EDA pe date: `notebooks/eda/eda_moroco.ipynb` (facut).
+- EDA pe date: `notebooks/eda/eda_moroco.ipynb` si `notebooks/eda/eda_laroseda.ipynb` (facute).
 - Embedding-urile fiecarui model se salveaza in acelasi format, ca ambele metode de evaluare sa poata rula pe toate cele 4 modele.

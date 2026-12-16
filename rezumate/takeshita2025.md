@@ -10,9 +10,9 @@ Dacă scoți la întâmplare jumătate din dimensiunile unui embedding de text, 
 ## Problema
 
 Observația de pornire: după eliminarea a 50% din dimensiuni, performanța scade cu mai puțin de 10%. Autorii se întreabă de ce. Literatura propune trei explicații:
-1. **Anizotropia:** vectorii stau adunați într-un con îngust, deci folosesc doar o parte din spațiu.
+1. **Anizotropia:** vectorii stau adunați într-un con îngust, deci folosesc doar o parte din spațiu (vezi [Rudman et al.](rudman2022.md)).
 2. **Redundanța:** dimensiunile sunt corelate între ele, deci aceeași informație apare de mai multe ori.
-3. **Dimensiunile outlier:** câteva dimensiuni cu valori foarte mari domină, iar restul contează puțin.
+3. **Dimensiunile outlier:** câteva dimensiuni cu valori foarte mari domină, iar restul contează puțin (vezi [Kovaleva et al.](kovaleva2021.md)).
 
 ## Metoda
 
@@ -59,28 +59,28 @@ Observația de pornire: după eliminarea a 50% din dimensiuni, performanța scad
 
 | Secțiunea din paper | Ce am făcut | Cine |
 |---|---|---|
-| Trunchiere last-K / random-K, PCA | `eval_trunchiere.ipynb` | Darius |
-| §3.1 și §3.2 (izotropie, redundanță) | `eval_spatiu.ipynb`, adaptat: fără checkpoint-uri de antrenare, comparăm cele 4 modele între ele | Aris |
-| §3.3 (outlieri) | `eval_atribuire.ipynb` | Aris |
+| Trunchiere last-K / random-K, PCA | `eval_trunchiere.ipynb` (context: [Matryoshka](kusupati2022.md), [Tsukagoshi & Sasano](tsukagoshi2025.md)) | Darius |
+| §3.1 și §3.2 (izotropie, redundanță) | nu am reprodus (vezi [Rudman et al.](rudman2022.md) pentru IsoScore) | – |
+| §3.3 (outlieri) | `eval_atribuire.ipynb` (vezi [Kovaleva et al.](kovaleva2021.md)) | Aris |
 | §4 (atribuire, Fig. 4, 5, 6) | `eval_atribuire.ipynb` | Aris |
 | Retrieval | nu am reprodus, pentru că nu avem un set de retrieval în română | – |
 
 **Diferențe față de paper:**
-- date în limba română: MOROCO (topic și dialect) și LaRoSeDa (sentiment);
+- date în limba română: MOROCO (topic și dialect) și LaRoSeDa (sentiment), ambele din benchmark-ul [LiRo](dumitrescu2021.md);
 - doar 3 sarcini, toate de clasificare;
-- două dintre modele nu sunt antrenate contrastiv: Word2Vec (embeddings statice) și RoBERT (preantrenat doar prin MLM).
+- două dintre modele nu sunt antrenate contrastiv: Word2Vec (embeddings statice) și Romanian BERT (preantrenat doar prin MLM).
 
 **Ce am obținut:**
-- **Trunchiere:** la 50% random se păstrează 97–98,6% din performanță, iar PCA la 50% păstrează aproximativ 100%.
+- **Trunchiere:** la 50% random se păstrează 97–98,6% din performanță, la 50% last-K 96–99,2%, iar PCA la 50% păstrează aproximativ 100%.
 - **Atribuire:** toate modelele au multe dimensiuni degrading, iar eliminarea lor crește performanța peste 100%.
 
   | Model | Degrading | Performanță relativă fără ele |
   |---|---|---|
-  | Word2Vec | 37/100 | 103,2% |
-  | MiniLM | 149/384 | 102,2% |
-  | RoBERT | 223/768 | 105,9% |
+  | Word2Vec | 32/100 | 103,0% |
+  | MiniLM | 147/384 | 102,2% |
+  | Romanian BERT | 223/768 | 105,9% |
   | E5 | 653/1024 | 104,5% |
 
   Eliminarea aceluiași număr de dimensiuni la întâmplare păstrează 98–99,4%.
+- **Verificare mai strictă (extensie):** în paper, dimensiunile degrading sunt alese și evaluate pe același set de test. Noi le-am ales pe **validation** (MOROCO) și am măsurat pe **test**: fără ele, performanța rămâne peste 100% la toate modelele (Word2Vec 103,7%, MiniLM 101,0%, Romanian BERT 108,0%, E5 104,5%), față de 98,2–99,9% la eliminarea aceluiași număr de dimensiuni aleatorii. Deci câștigul nu vine din faptul că am ales dimensiunile pe test.
 - **Pe mai multe sarcini:** dimensiunile degrading pe toate cele 3 sarcini apar cam cât ar fi de așteptat din întâmplare, ca în paper.
-- **Spațiu (§3.1 și §3.2):** corelațiile ies asemănătoare cu cele din paper. Pentru IsoScore, Pearson este −0,45 la noi și −0,47 în paper. Totuși, corelațiile sunt trase aproape în întregime de Word2Vec; fără el ajung aproape de 0. Concluzia paperului se confirmă: geometria spațiului nu explică robustețea.

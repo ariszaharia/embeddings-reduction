@@ -34,7 +34,7 @@ Studiile de *pruning* arătaseră că Transformerele rezistă la eliminarea unei
 
 ## Legătura cu proiectul
 
-Takeshita et al. adaptează definiția pentru embedding-uri finale: o dimensiune este outlier dacă **valoarea ei în embedding-ul mediu** se abate cu peste 3σ de la celelalte. Ei scot outlierii și compară cu scoaterea aceluiași număr de dimensiuni oarecare, de 10 ori. La modelele lor, outlierii nu contează mai mult decât alte dimensiuni.
+[Takeshita et al.](takeshita2025.md) adaptează definiția pentru embedding-uri finale: o dimensiune este outlier dacă **valoarea ei în embedding-ul mediu** se abate cu peste 3σ de la celelalte. Ei scot outlierii și compară cu scoaterea aceluiași număr de dimensiuni oarecare, de 10 ori. La modelele lor, outlierii nu contează mai mult decât alte dimensiuni.
 
 Am repetat testul în `eval_atribuire.ipynb`, secțiunea 6:
 
@@ -42,11 +42,11 @@ Am repetat testul în `eval_atribuire.ipynb`, secțiunea 6:
 |---|---|---|---|
 | Word2Vec | 0 | – | – |
 | MiniLM | 0 | – | – |
-| RoBERT | 7 (dimensiunile 3, 21, 270, 276, 473, 475, 673) | **101,8%** | 99,9% ± 0,04 |
+| Romanian BERT | 7 (dimensiunile 3, 21, 270, 276, 473, 475, 673) | **101,8%** | 99,9% ± 0,04 |
 | E5 | 4 | 100,0% | 100,0% |
 
 **Concluzii:**
 - **E5** se comportă ca în paperul de bază: outlierii nu contează.
-- **RoBERT** este excepția: scoaterea outlierilor **ajută**, iar 4 dintre cei 7 sunt și dimensiuni degrading.
-- RoBERT este singurul nostru model preantrenat doar prin MLM, fără antrenare contrastivă, adică exact tipul de model studiat de Kovaleva et al. Antrenarea contrastivă pare să „netezească” outlierii.
+- **Romanian BERT** este excepția: scoaterea outlierilor **ajută**, iar 4 dintre cei 7 sunt și dimensiuni degrading.
+- Romanian BERT este singurul nostru model preantrenat doar prin MLM, fără antrenare contrastivă, adică exact tipul de model studiat de Kovaleva et al. Antrenarea contrastivă pare să „netezească” outlierii.
 - **Diferență de efect:** la Kovaleva, outlierii sunt critici, iar fără ei modelul se strică. La noi, pe embedding-ul final folosit pentru clasificare, scoaterea lor ajută puțin. Explicația probabilă: o dimensiune cu valori mari dar aproape constante nu aduce informație pentru clasificare, ci doar „trage” vectorii în aceeași direcție. Diferența vine din setare: ei lucrează *în interiorul* modelului, iar noi pe vectorul final.
