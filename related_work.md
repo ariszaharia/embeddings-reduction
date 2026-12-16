@@ -65,3 +65,35 @@ Romanian BERT este singurul model din proiect preantrenat doar prin MLM, fără 
 **Rezultatele.** Pe modelele contextuale testate (GPT, GPT-2, BERT, DistilBERT), IsoScore iese foarte mic, sub 0,18. Concluzia autorilor este că aceste modele folosesc chiar mai puține dimensiuni decât se credea. Totodată, concluziile bazate pe similaritatea cosinus medie pot fi înșelătoare.
 
 **Legătura cu proiectul.** Dacă un model folosește uniform doar o mică parte din dimensiuni, ne-am aștepta ca restul să poată fi eliminat fără pierderi. Takeshita et al. testează exact această explicație, măsurând izotropia și cu IsoScore, și nu găsesc o legătură puternică cu robustețea la trunchiere. În proiect, anizotropia apare la Romanian BERT: similaritatea cosinus medie dintre două texte oarecare este 0,82. Cu doar 8 exemple pe clasă (protocolul MTEB), acuratețea lui la MOROCO topic scade la 57,3%, deși cu tot setul de antrenare este cel mai bun model (85,4%). Dacă dimensiunile sunt standardizate, acuratețea urcă la 67,7%, la nivelul celorlalte modele. Conform lui Rudman et al., similaritatea cosinus medie nu este o măsură de încredere a izotropiei, așa că un calcul al IsoScore pe cele 4 modele ar întări această observație.
+
+## Darius: reducerea dimensionalității și resurse pentru română
+
+### Kusupati et al. (2022): *Matryoshka Representation Learning*
+
+**Problema.** Un embedding are de obicei o dimensiune fixă, deși unele sarcini ar putea folosi un vector mult mai mic. Autorii vor un singur vector care să funcționeze la mai multe dimensiuni, fără a antrena câte un model pentru fiecare.
+
+**Metoda.** În timpul antrenării, pierderea este calculată simultan pe mai multe prefixe ale vectorului (de exemplu primele 12, 24, 48, ..., 768 de dimensiuni la BERT). Astfel, modelul învață să pună informația cea mai importantă în primele dimensiuni. Metoda este testată pe imagini și pe text.
+
+**Rezultatele.** Prefixele sunt cel puțin la fel de bune ca modelele antrenate separat la aceeași dimensiune. Pe ImageNet, autorii obțin aceeași acuratețe cu un embedding de până la 14 ori mai mic.
+
+**Legătura cu proiectul.** În articol, tăierea ultimelor dimensiuni merge pentru că modelul a fost antrenat special pentru asta. Modelele noastre nu sunt antrenate așa, și totuși, cu ultimele 50% din dimensiuni eliminate (*last-K*), păstrează între 94% și 100% din performanță.
+
+### Tsukagoshi & Sasano (2025): *Redundancy, Isotropy, and Intrinsic Dimensionality of Prompt-based Text Embeddings*
+
+**Problema.** Modelele de embedding bazate pe *prompt* produc vectori cu mii de dimensiuni, costisitori de stocat și de folosit. Autorii studiază cât pot fi reduși acești vectori fără reantrenare și dacă toate sarcinile tolerează la fel reducerea.
+
+**Metoda.** Ei păstrează doar primele dimensiuni ale vectorului și evaluează pe sarcini din MTEB, în engleză: clasificare, clustering, retrieval și similaritate semantică. Compară și cu alte metode, printre care dimensiuni alese aleatoriu și PCA. Pentru a explica rezultatele, măsoară dimensionalitatea intrinsecă și izotropia embedding-urilor.
+
+**Rezultatele.** Cu primele 25% din dimensiuni, performanța scade foarte puțin. Clasificarea și clusteringul rezistă cel mai bine, iar retrieval și similaritatea semantică scad mai repede. Embedding-urile pentru primele două au dimensionalitate intrinsecă și izotropie mai mici, ceea ce sugerează că sunt mai redundante.
+
+**Legătura cu proiectul.** Este articolul cel mai apropiat de metoda 1: trunchiere, comparată cu eliminarea aleatorie și cu PCA. Vedem un efect asemănător pe română: cu primele 30% din dimensiuni, MiniLM, Romanian BERT și E5 păstrează cel puțin 95% din performanță pe toate cele trei sarcini. Word2Vec este mai sensibil și scade până la 86% la MOROCO topic.
+
+### Dumitrescu et al. (2021): *LiRo*
+
+**Problema.** Pentru engleză există benchmark-uri standard precum GLUE, dar resursele pentru română erau împrăștiate, iar modelele erau greu de comparat între ele.
+
+**Metoda.** Autorii construiesc un benchmark open-source cu leaderboard public, care cuprinde 10 sarcini, printre care clasificare după topic, analiza sentimentului, NER, traducere și similaritate semantică. Pe lângă seturile de date existente, adaugă trei noi: RO-STS, XQuAD-ro și Wiki-ro.
+
+**Rezultatele.** LiRo oferă metrici și scoruri de referință pentru fiecare sarcină, de exemplu 88,03 Macro-F1 la MOROCO topic. La similaritate semantică (RO-STS), Romanian BERT obține rezultate mai bune decât mBERT.
+
+**Legătura cu proiectul.** Ambele seturi de date ale noastre, MOROCO și LaRoSeDa, fac parte din LiRo, iar Romanian BERT este printre modelele folosite de autori. LiRo compară modele după performanță, dar nu studiază de câte dimensiuni au nevoie embedding-urile. Aceasta este întrebarea pe care o punem noi.
