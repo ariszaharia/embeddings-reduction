@@ -68,9 +68,7 @@ De reținut pentru LaRoSeDa:
 | [notebooks/embeddings/embeddings_e5.ipynb](notebooks/embeddings/embeddings_e5.ipynb) | embeddings Multilingual-E5-Large (Darius, Google Colab) |
 | [notebooks/eval/eval_trunchiere.ipynb](notebooks/eval/eval_trunchiere.ipynb) | metoda 1: stergerea dimensiunilor si PCA |
 | [notebooks/eval/eval_atribuire.ipynb](notebooks/eval/eval_atribuire.ipynb) | metoda 2: dimension attribution analysis (protocolul din articol) |
-| [notebooks/raport/figuri_raport.ipynb](notebooks/raport/figuri_raport.ipynb) | figurile din raport, făcute din `results/` |
-| `results/` | tabelele și graficele evaluărilor |
-| `figures/` | figurile din raport |
+| `results/` | tabelele și toate graficele (EDA, evaluări, raport) |
 
 ## Instalare (Windows)
 
