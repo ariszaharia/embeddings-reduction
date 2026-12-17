@@ -83,21 +83,12 @@ py -3.11 -m venv .venv
 
 ## Mod de lucru
 
-- Embeddings-urile Word2Vec și MiniLM au fost generate local, iar cele Romanian BERT și E5 în Google Colab (GPU). Toate sunt pe Drive.
-- Local, se pun în `data/embeddings/`. Tot folderul `data/` nu intră în git.
-- Evaluările rulează local.
-- Toate modelele folosesc același format, în `data/embeddings/`:
-  - `<model>_<set>.npy` (de ex. `e5_moroco.npy`): toate textele setului, în ordinea din `load_data.py`;
-  - `<set>_meta.csv`: etichetele, `split` și `seen_in_train`.
-- Aceleași texte pentru toate modelele: MOROCO = textul știrii; LaRoSeDa = **doar `content`**, fără titlu (titlul trădează eticheta).
-- Evaluare comună, în ambele metode: **protocolul MTEB, ca în articol**: 8 exemple pe etichetă din train (aceleași pentru toate modelele, seed 42), `LogisticRegression(max_iter=100)` fără `StandardScaler`, acuratețe pe test fără textele care apar și în train (`seen_in_train`), media pe 10 repetări, performanță relativă (% din scorul cu toate dimensiunile).
+Word2Vec și MiniLM le-am rulat local, iar Romanian BERT și E5 în Google Colab, pentru că acolo aveam GPU. Embedding-urile rezultate sunt toate pe Drive și trebuie puse în `data/embeddings/` (folderul `data/` nu e pus în git). Evaluările le-am rulat local.
 
-## Stadiu
+Ca să putem compara modelele între ele, am salvat totul la fel:
+- `<model>_<set>.npy` (de ex. `e5_moroco.npy`) are toate textele setului, în aceeași ordine ca în `load_data.py`;
+- `<set>_meta.csv` are etichetele, `split` și `seen_in_train`.
 
-- [x] Analiza exploratorie MOROCO
-- [x] Analiza exploratorie LaRoSeDa
-- [x] Related work
-- [x] Generarea embeddings-urilor
-- [x] Evaluarea 1: trunchiere și PCA
-- [x] Evaluarea 2: atribuirea dimensiunilor
-- [x] Raport preliminar
+Toate modelele primesc aceleași texte. La MOROCO e textul știrii, iar la LaRoSeDa doar `content`, fără titlu, pentru că din titlu se vede de multe ori eticheta.
+
+Pentru evaluare am folosit protocolul MTEB, ca în articol: luăm 8 exemple pe etichetă din train (aceleași pentru toate modelele, seed 42), antrenăm o `LogisticRegression(max_iter=100)` și calculăm acuratețea pe test, fără textele care apar și în train. Repetăm de 10 ori și facem media. La final raportăm cât la sută din scorul cu toate dimensiunile mai rămâne.
