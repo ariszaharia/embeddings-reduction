@@ -2,7 +2,7 @@
 
 Studiem cât se pot reduce embeddings-urile de text fără să scadă mult performanța, pe date în limba română. Punctul de plecare este articolul lui Takeshita et al. (2025), [*Randomly Removing 50% of Dimensions in Text Embeddings has Minimal Impact on Retrieval and Classification Tasks*](https://aclanthology.org/2025.emnlp-main.1410/).
 
-**Echipa:** Aris și Darius.
+**Echipa:** Zaharia Aris-Cristian și Sava Darius-Stefan.
 
 ## Drive
 
