@@ -76,11 +76,11 @@ Observația de pornire: după eliminarea a 50% din dimensiuni, performanța scad
 
   | Model | Degrading | Performanță relativă fără ele |
   |---|---|---|
-  | Word2Vec | 32/100 | 103,0% |
-  | MiniLM | 147/384 | 102,2% |
+  | Word2Vec | 31/100 | 102,8% |
+  | MiniLM | 149/384 | 102,2% |
   | Romanian BERT | 223/768 | 105,9% |
   | E5 | 653/1024 | 104,5% |
 
   Eliminarea aceluiași număr de dimensiuni la întâmplare păstrează 98–99,4%.
-- **Verificare mai strictă (extensie):** în paper, dimensiunile degrading sunt alese și evaluate pe același set de test. Noi le-am ales pe **validation** (MOROCO) și am măsurat pe **test**: fără ele, performanța rămâne peste 100% la toate modelele (Word2Vec 103,7%, MiniLM 101,0%, Romanian BERT 108,0%, E5 104,5%), față de 98,2–99,9% la eliminarea aceluiași număr de dimensiuni aleatorii. Deci câștigul nu vine din faptul că am ales dimensiunile pe test.
+- **Verificare mai strictă (extensie):** în paper, dimensiunile degrading sunt alese și evaluate pe același set de test. Noi le-am ales pe **validation** (MOROCO) și am măsurat pe **test**: fără ele, performanța rămâne peste 100% la toate modelele (Word2Vec 103,6%, MiniLM 101,0%, Romanian BERT 108,0%, E5 104,5%), față de 97,6–99,9% la eliminarea aceluiași număr de dimensiuni aleatorii. Deci câștigul nu vine din faptul că am ales dimensiunile pe test.
 - **Pe mai multe sarcini:** dimensiunile degrading pe toate cele 3 sarcini apar cam cât ar fi de așteptat din întâmplare, ca în paper.

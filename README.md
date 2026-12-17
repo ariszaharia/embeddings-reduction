@@ -8,6 +8,8 @@ Studiem cât se pot reduce embeddings-urile de text fără să scadă mult perfo
 
 **Link Google Drive:** [embeddings-urile generate](https://drive.google.com/drive/folders/1rNqY00Xtl5gkb_wsgcDFB4gfmPOzF-XN?usp=drive_link)
 
+Fișierele `.npy` de pe Drive se pun în `data/embeddings/`. Fișierele `moroco_meta.csv` și `laroseda_meta.csv` (etichetele) se obțin rulând [embeddings_word2vec.ipynb](notebooks/embeddings/embeddings_word2vec.ipynb), care merge în câteva minute pe CPU.
+
 ## Date
 
 | Set | Conținut | Sarcină | Mărime (train / validation / test) | Sursă |
@@ -55,19 +57,20 @@ De reținut pentru LaRoSeDa:
 
 | Fișier | Conținut |
 |---|---|
-| [DIRECTION.md](DIRECTION.md) | împărțirea task-urilor |
 | [related_work.md](related_work.md) | linkuri către articole |
 | [rezumate/](rezumate/) | rezumatele articolelor, câte unul pe articol |
 | [scripts/load_data.py](scripts/load_data.py) | încărcarea datelor |
 | [notebooks/eda/eda_moroco.ipynb](notebooks/eda/eda_moroco.ipynb) | analiza exploratorie MOROCO |
 | [notebooks/eda/eda_laroseda.ipynb](notebooks/eda/eda_laroseda.ipynb) | prezentarea și analiza LaRoSeDa |
 | [notebooks/embeddings/embeddings_word2vec.ipynb](notebooks/embeddings/embeddings_word2vec.ipynb) | embeddings Word2Vec (Aris, local) |
-| [notebooks/embeddings/embeddings_minilm.ipynb](notebooks/embeddings/embeddings_minilm.ipynb) | embeddings MiniLM (Aris, Google Colab sau local) |
+| [notebooks/embeddings/embeddings_minilm.ipynb](notebooks/embeddings/embeddings_minilm.ipynb) | embeddings MiniLM (Aris, local) |
 | [notebooks/embeddings/embeddings_robert.ipynb](notebooks/embeddings/embeddings_robert.ipynb) | embeddings Romanian BERT (Darius, Google Colab) |
 | [notebooks/embeddings/embeddings_e5.ipynb](notebooks/embeddings/embeddings_e5.ipynb) | embeddings Multilingual-E5-Large (Darius, Google Colab) |
 | [notebooks/eval/eval_trunchiere.ipynb](notebooks/eval/eval_trunchiere.ipynb) | metoda 1: stergerea dimensiunilor si PCA |
 | [notebooks/eval/eval_atribuire.ipynb](notebooks/eval/eval_atribuire.ipynb) | metoda 2: dimension attribution analysis (protocolul din articol) |
+| [notebooks/raport/figuri_raport.ipynb](notebooks/raport/figuri_raport.ipynb) | figurile din raport, făcute din `results/` |
 | `results/` | tabelele și graficele evaluărilor |
+| `figures/` | figurile din raport |
 
 ## Instalare (Windows)
 
@@ -80,7 +83,7 @@ py -3.11 -m venv .venv
 
 ## Mod de lucru
 
-- Embeddings-urile se generează în Google Colab (GPU) și se pun în Drive.
+- Embeddings-urile Word2Vec și MiniLM au fost generate local, iar cele Romanian BERT și E5 în Google Colab (GPU). Toate sunt pe Drive.
 - Local, se pun în `data/embeddings/`. Tot folderul `data/` nu intră în git.
 - Evaluările rulează local.
 - Toate modelele folosesc același format, în `data/embeddings/`:
@@ -97,4 +100,4 @@ py -3.11 -m venv .venv
 - [x] Generarea embeddings-urilor
 - [x] Evaluarea 1: trunchiere și PCA
 - [x] Evaluarea 2: atribuirea dimensiunilor
-- [ ] Raport final
+- [x] Raport preliminar
