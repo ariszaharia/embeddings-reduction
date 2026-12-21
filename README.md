@@ -16,14 +16,16 @@ Fișierele `.npy` de pe Drive se pun în `data/embeddings/`. Fișierele `moroco_
 |---|---|---|---|---|
 | MOROCO | texte în dialect moldovenesc și românesc | dialect (2 clase), topic (6 clase) | 21.719 / 5.921 / 5.924 | [GitHub](https://github.com/butnaruandrei/MOROCO) |
 | LaRoSeDa | recenzii de produse | sentiment (pozitiv / negativ) | 12.000 / – / 3.000 | [GitHub](https://github.com/ancatache/LaRoSeDa) |
+| XQuAD (ro) | întrebări pe paragrafe din Wikipedia | retrieval (întrebare → paragraf) | 1.190 întrebări, 240 de paragrafe | [GitHub](https://github.com/google-deepmind/xquad) |
 
-Datele se descarcă automat în `data/moroco/` și `data/laroseda/` la prima încărcare:
+Datele se descarcă automat în `data/moroco/`, `data/laroseda/` și `data/xquad/` la prima încărcare:
 
 ```python
-from scripts.load_data import load_moroco, load_laroseda
+from scripts.load_data import load_moroco, load_laroseda, load_xquad
 
 moroco = load_moroco()
 laroseda = load_laroseda()
+corpus, queries = load_xquad()   # paragrafele și întrebările (doc_id = paragraful corect)
 ```
 
 De reținut pentru LaRoSeDa:
@@ -45,7 +47,7 @@ De reținut pentru LaRoSeDa:
 **1. Evaluare downstream la trunchiere (Darius)**
 - Eliminăm 10%, 20%, …, 90% din dimensiuni: ultimele (*Last-K%*) sau aleatorii (*Random-K%*, media pe 10 rulări).
 - Clasificare: Accuracy și Macro-F1 cu Logistic Regression.
-- Retrieval / similaritate: nu am făcut, pentru că nu avem un set de retrieval în română.
+- Retrieval: XQuAD în română, cu nDCG@10. Același set de dimensiuni e șters din întrebări și din paragrafe.
 - Comparăm eliminarea aleatorie a 50% cu reducerea prin PCA la 50%.
 
 **2. Dimension Attribution Analysis (Aris)**
@@ -66,8 +68,9 @@ De reținut pentru LaRoSeDa:
 | [notebooks/embeddings/embeddings_minilm.ipynb](notebooks/embeddings/embeddings_minilm.ipynb) | embeddings MiniLM (Aris, local) |
 | [notebooks/embeddings/embeddings_robert.ipynb](notebooks/embeddings/embeddings_robert.ipynb) | embeddings Romanian BERT (Darius, Google Colab) |
 | [notebooks/embeddings/embeddings_e5.ipynb](notebooks/embeddings/embeddings_e5.ipynb) | embeddings Multilingual-E5-Large (Darius, Google Colab) |
-| [notebooks/eval/eval_trunchiere.ipynb](notebooks/eval/eval_trunchiere.ipynb) | metoda 1: stergerea dimensiunilor si PCA |
-| [notebooks/eval/eval_atribuire.ipynb](notebooks/eval/eval_atribuire.ipynb) | metoda 2: dimension attribution analysis (protocolul din articol) |
+| [notebooks/eval/clasificare/eval_trunchiere.ipynb](notebooks/eval/clasificare/eval_trunchiere.ipynb) | clasificare, metoda 1: stergerea dimensiunilor si PCA |
+| [notebooks/eval/clasificare/eval_atribuire.ipynb](notebooks/eval/clasificare/eval_atribuire.ipynb) | clasificare, metoda 2: dimension attribution analysis (protocolul din articol) |
+| [notebooks/eval/retrieval/eval_atribuire.ipynb](notebooks/eval/retrieval/eval_atribuire.ipynb) | retrieval (XQuAD, nDCG@10), metoda 2: atribuire, outlieri |
 | `results/` | tabelele și toate graficele (EDA, evaluări, raport) |
 
 ## Instalare (Windows)

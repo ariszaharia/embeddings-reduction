@@ -1,0 +1,3 @@
+model,dimensiuni,outlieri,care,relativ fara outlieri (%),relativ fara acelasi nr. obisnuite (%),delta per outlier (pp)
+word2vec,100,0,[],,,
+minilm,384,2,"[200, 319]",100.10743912140236,100.03922468139095,"{200: 0.05, 319: 0.1}"

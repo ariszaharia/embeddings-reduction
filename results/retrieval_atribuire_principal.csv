@@ -1,0 +1,3 @@
+model,dimensiuni,degrading,% degrading,nDCG@10 toate,relativ fara degrading (%),relativ fara acelasi nr. aleatorii (%)
+word2vec,100,20,20.0,69.54503915762787,100.35835299435938,97.12790855502689
+minilm,384,298,77.60416666666666,83.93007155019173,93.47265023160179,92.40911336559653
