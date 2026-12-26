@@ -1,0 +1,3 @@
+model,dimensiuni,degrading,% degrading,Spearman toate,relativ fara degrading (%),relativ fara acelasi nr. aleatorii (%)
+word2vec,100,65,65.0,0.24236705917647944,186.0680555039796,93.54184460371103
+minilm,384,300,78.125,0.38653836345908654,167.57392141903046,72.51098042655046

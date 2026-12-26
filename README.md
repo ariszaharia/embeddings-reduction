@@ -17,15 +17,17 @@ Fișierele `.npy` de pe Drive se pun în `data/embeddings/`. Fișierele `moroco_
 | MOROCO | texte în dialect moldovenesc și românesc | dialect (2 clase), topic (6 clase) | 21.719 / 5.921 / 5.924 | [GitHub](https://github.com/butnaruandrei/MOROCO) |
 | LaRoSeDa | recenzii de produse | sentiment (pozitiv / negativ) | 12.000 / – / 3.000 | [GitHub](https://github.com/ancatache/LaRoSeDa) |
 | XQuAD (ro) | întrebări pe paragrafe din Wikipedia | retrieval (întrebare → paragraf) | 1.190 întrebări, 240 de paragrafe | [GitHub](https://github.com/google-deepmind/xquad) |
+| Lizibilitate | fragmente din literatura română, comparate pe perechi de 70 de participanți | regresie: cât de ușor e textul (scor Bradley–Terry) | 200 de texte, 3.069 de comparații | datele profesoarei, nepublice |
 
 Datele se descarcă automat în `data/moroco/`, `data/laroseda/` și `data/xquad/` la prima încărcare:
 
 ```python
-from scripts.load_data import load_moroco, load_laroseda, load_xquad
+from scripts.load_data import load_moroco, load_laroseda, load_xquad, load_readability
 
 moroco = load_moroco()
 laroseda = load_laroseda()
 corpus, queries = load_xquad()   # paragrafele și întrebările (doc_id = paragraful corect)
+texts, pairs = load_readability()   # doar local: fișierele se pun manual în data/readability/
 ```
 
 De reținut pentru LaRoSeDa:
@@ -64,6 +66,7 @@ De reținut pentru LaRoSeDa:
 | [scripts/load_data.py](scripts/load_data.py) | încărcarea datelor |
 | [notebooks/eda/eda_moroco.ipynb](notebooks/eda/eda_moroco.ipynb) | analiza exploratorie MOROCO |
 | [notebooks/eda/eda_laroseda.ipynb](notebooks/eda/eda_laroseda.ipynb) | prezentarea și analiza LaRoSeDa |
+| [notebooks/eda/eda_lizibilitate.ipynb](notebooks/eda/eda_lizibilitate.ipynb) | datele de lizibilitate: scorul Bradley–Terry, cât de stabil e |
 | [notebooks/embeddings/embeddings_word2vec.ipynb](notebooks/embeddings/embeddings_word2vec.ipynb) | embeddings Word2Vec (Aris, local) |
 | [notebooks/embeddings/embeddings_minilm.ipynb](notebooks/embeddings/embeddings_minilm.ipynb) | embeddings MiniLM (Aris, local) |
 | [notebooks/embeddings/embeddings_robert.ipynb](notebooks/embeddings/embeddings_robert.ipynb) | embeddings Romanian BERT (Darius, Google Colab) |
@@ -71,6 +74,7 @@ De reținut pentru LaRoSeDa:
 | [notebooks/eval/clasificare/eval_trunchiere.ipynb](notebooks/eval/clasificare/eval_trunchiere.ipynb) | clasificare, metoda 1: stergerea dimensiunilor si PCA |
 | [notebooks/eval/clasificare/eval_atribuire.ipynb](notebooks/eval/clasificare/eval_atribuire.ipynb) | clasificare, metoda 2: dimension attribution analysis (protocolul din articol) |
 | [notebooks/eval/retrieval/eval_atribuire.ipynb](notebooks/eval/retrieval/eval_atribuire.ipynb) | retrieval (XQuAD, nDCG@10), metoda 2: atribuire, outlieri |
+| [notebooks/eval/lizibilitate/eval_atribuire.ipynb](notebooks/eval/lizibilitate/eval_atribuire.ipynb) | lizibilitate (regresie, Spearman), metoda 2: atribuire, comparația între sarcini |
 | `results/` | tabelele și toate graficele (EDA, evaluări, raport) |
 
 ## Instalare (Windows)

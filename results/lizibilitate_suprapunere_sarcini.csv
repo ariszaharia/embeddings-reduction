@@ -1,0 +1,7 @@
+model,sarcini,dimensiuni,degrading la prima,degrading la a doua,pe amandoua,din intamplare (asteptat)
+word2vec,clasificare + retrieval,100,32,20,7,6.4
+word2vec,clasificare + lizibilitate,100,32,65,24,20.8
+word2vec,retrieval + lizibilitate,100,20,65,11,13.0
+minilm,clasificare + retrieval,384,147,298,109,114.078125
+minilm,clasificare + lizibilitate,384,147,300,111,114.84375
+minilm,retrieval + lizibilitate,384,298,300,233,232.8125

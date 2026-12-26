@@ -1,0 +1,3 @@
+model,sterse,Spearman toate (masurare),relativ fara degrading (%),relativ fara acelasi nr. aleatorii (%)
+word2vec,69/100,0.3532988262739666,80.668358714044,85.91968965374933
+minilm,253/384,0.36891813078661506,64.3737217045915,77.7617603177583
