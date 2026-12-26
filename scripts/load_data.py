@@ -23,7 +23,22 @@ def download_if_missing(path, url):
     return path
 
 
-def load_moroco(path=MOROCO_PATH):
+DIACRITICS = {"ă": "a", "â": "a", "î": "i", "ș": "s", "ş": "s", "ț": "t", "ţ": "t",
+              "Ă": "A", "Â": "A", "Î": "I", "Ș": "S", "Ş": "S", "Ț": "T", "Ţ": "T"}
+
+
+def strip_diacritics(text):
+    """Scoate toate diacriticele (si ş/ţ cu sedila, si ș/ț cu virgula).
+
+    In MOROCO, felul in care sunt scrise diacriticele tradeaza dialectul (vezi eda_moroco.ipynb, sectiunea 8).
+    """
+    for a, b in DIACRITICS.items():
+        text = text.replace(a, b)
+    return text
+
+
+def load_moroco(path=MOROCO_PATH, remove_diacritics=False):
+    """remove_diacritics=True: textele fara diacritice (asa le folosim pentru embedding-uri)."""
     splits = []
     opts = dict(sep="\t", quoting=csv.QUOTE_NONE, encoding="utf-8")
 
@@ -40,7 +55,10 @@ def load_moroco(path=MOROCO_PATH):
         df["split"] = split
         splits.append(df)
 
-    return pd.concat(splits, ignore_index=True)
+    df = pd.concat(splits, ignore_index=True)
+    if remove_diacritics:
+        df["text"] = df["text"].map(strip_diacritics)
+    return df
 
 
 def load_laroseda(path=LAROSEDA_PATH):
